@@ -1,0 +1,21 @@
+/* ---- partner (DSA) KYC: signup form and admin review drawer. Paste at the very END of styles.css ---- */
+.kyc-sec { margin-top:22px; padding-top:18px; border-top:1px solid var(--line); }
+.kyc-sec.first { margin-top:6px; padding-top:0; border-top:0; }
+.kyc-sec h4 { margin:0 0 12px; font-size:13px; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); }
+.kyc-grid { display:grid; grid-template-columns:1fr 1fr; gap:0 18px; }
+.kyc-grid .full { grid-column:1 / -1; }
+.kyc-grid input { font-size:16px; }
+.kyc-grid input[type="file"] { font-size:14px; padding:10px; background:var(--bg); cursor:pointer; }
+.kyc-grid small { margin-bottom:6px; }
+.kyc-agree { display:flex; align-items:flex-start; gap:10px; margin:22px 0 16px; font-weight:400; }
+.kyc-agree .adm-chk { flex:none; margin-top:3px; }
+@media (max-width:640px) { .kyc-grid { grid-template-columns:1fr; } }
+
+.kyc-docs { display:grid; gap:10px; }
+.kyc-doc { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; border:1px solid var(--line); border-radius:10px; }
+.kyc-doc b { display:block; color:var(--ink); }
+.kyc-doc small { display:block; margin:0; font-size:13px; word-break:break-all; }
+.kyc-note { margin:10px 0 0; padding:10px 14px; border-radius:10px; background:#fbd9d5; color:#8a1c12; font-size:14px; }
+.kyc-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; padding-top:18px; border-top:1px solid var(--line); }
+.btn.danger { background:#fff; color:#8a1c12; border:1px solid #e3b2ac; }
+.btn.danger:hover { background:#fbd9d5; border-color:#d98a82; color:#8a1c12; box-shadow:none; }

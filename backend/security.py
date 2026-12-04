@@ -3,10 +3,15 @@ import jwt
 from dotenv import load_dotenv
 from fastapi import Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from sqlalchemy.orm import Session
+
+import models
+from db import get_db
 
 load_dotenv()
 SECRET = os.getenv("JWT_SECRET", "dev-secret-change-me")
 bearer = HTTPBearer(auto_error=False)
+STAFF_ROLES = ("admin", "staff")
 
 
 def _hash(password, salt):
@@ -24,13 +29,30 @@ def verify_password(password, stored):
 
 
 def make_token(user_id, role):
-    return jwt.encode({"sub": str(user_id), "role": role, "exp": int(time.time()) + 8 * 3600}, SECRET, algorithm="HS256")
+    hours = 8 if role in STAFF_ROLES else 24
+    return jwt.encode({"sub": str(user_id), "role": role, "exp": int(time.time()) + hours * 3600}, SECRET, algorithm="HS256")
 
 
-def require_staff(creds: HTTPAuthorizationCredentials | None = Depends(bearer)):
+def current_user(creds: HTTPAuthorizationCredentials | None = Depends(bearer), db: Session = Depends(get_db)):
+    """Any logged-in, non-blocked user. Role and status are read from the database, not from the token."""
     if not creds:
         raise HTTPException(401, "Please log in")
     try:
-        return jwt.decode(creds.credentials, SECRET, algorithms=["HS256"])
-    except jwt.PyJWTError:
+        payload = jwt.decode(creds.credentials, SECRET, algorithms=["HS256"])
+        user = db.get(models.User, int(payload["sub"]))
+    except (jwt.PyJWTError, KeyError, ValueError):
         raise HTTPException(401, "Session expired, please log in again")
+    if not user or user.status == "blocked":
+        raise HTTPException(401, "Session expired, please log in again")
+    return user
+
+
+def require_role(*roles):
+    def check(user: models.User = Depends(current_user)):
+        if user.role not in roles:
+            raise HTTPException(403, "You do not have access to this")
+        return user
+    return check
+
+
+require_staff = require_role(*STAFF_ROLES)

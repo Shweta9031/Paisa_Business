@@ -1,0 +1,95 @@
+/* Partner (DSA) KYC: signup form (Login.jsx) and KYC review drawer (Admin.jsx).
+   This file is imported by Login.jsx and Admin.jsx, so nothing needs to be pasted into styles.css. */
+
+/* ---------- signup form ---------- */
+.kx-card { padding:0; overflow:hidden; }
+.kx-head { padding:24px 28px 20px; border-bottom:1px solid var(--line); background:linear-gradient(180deg, #fff, var(--bg)); }
+.kx-head .stephead { margin-bottom:14px; }
+.kx-head h3 { margin:0 0 4px; font-size:clamp(21px,3vw,26px); }
+.kx-head p { margin:0; color:var(--muted); font-size:15px; }
+.kx-head .kyc-note { margin-top:12px; }
+.kx-meter { display:flex; align-items:center; gap:12px; margin-top:16px; font-size:13px; font-weight:600; color:var(--muted); }
+.kx-meter span { flex:none; }
+.kx-meter div { flex:1; height:8px; border-radius:99px; background:#e4ece6; overflow:hidden; }
+.kx-meter i { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg, var(--green), var(--amber)); transition:width .25s ease; }
+.kx-body { padding:4px 28px 28px; }
+
+.kx-sec { padding:24px 0 8px; border-bottom:1px solid var(--line); }
+.kx-sec:last-of-type { border-bottom:0; }
+.kx-sec > header { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.kx-n { flex:none; width:30px; height:30px; border-radius:50%; background:var(--ink); color:var(--amber); display:grid; place-items:center; font-size:14px; font-weight:700; }
+.kx-sec h4 { margin:0; font-size:17px; }
+.kx-sec > header p { margin:2px 0 0; color:var(--muted); font-size:14px; }
+
+.kx-grid { display:grid; grid-template-columns:1fr 1fr; gap:4px 18px; }
+.kx-f { margin-bottom:12px; min-width:0; }
+.kx-f.full { grid-column:1 / -1; }
+.kx-f label { display:block; margin:0 0 6px; font-size:14px; font-weight:600; color:var(--ink); }
+.kx-f input { margin:0; padding:12px 14px; font-size:16px; font-weight:400; border-color:#b9cbbf; }
+.kx-f input:hover { border-color:#7f9a8a; }
+.kx-f input:focus { border-color:var(--green-d); box-shadow:0 0 0 3px rgba(124,194,0,.22); }
+.kx-f.bad input { border-color:#d64545; background:#fff8f7; }
+.kx-f.code input { letter-spacing:1px; }
+.kx-opt { font-weight:400; color:var(--muted); }
+.kx-hint, .kx-err { margin:6px 0 0; font-size:13px; line-height:1.4; }
+.kx-hint { color:var(--muted); }
+.kx-err { color:#b3261e; font-weight:600; }
+
+/* document upload cards */
+.kx-docs { display:grid; gap:12px; margin-bottom:8px; }
+.kx-doc { display:flex; align-items:center; gap:14px; padding:12px 14px; border:1.5px dashed #b9cbbf; border-radius:14px; background:#fff; transition:border-color .15s, background .15s; }
+.kx-doc:hover { border-color:var(--green); }
+.kx-doc.has { border-style:solid; border-color:var(--green); background:#f8fcef; }
+.kx-doc.bad { border-color:#d64545; background:#fff8f7; }
+.kx-doc-thumb { flex:none; width:56px; height:56px; border-radius:10px; background:var(--bg); border:1px solid var(--line); display:grid; place-items:center; overflow:hidden; color:var(--muted); font-size:13px; font-weight:700; }
+.kx-doc.has .kx-doc-thumb { color:var(--green-d); }
+.kx-doc-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.kx-doc-body { flex:1; min-width:0; }
+.kx-doc-body b { display:block; color:var(--ink); font-size:15px; }
+.kx-doc-body b em { font-style:normal; font-weight:400; font-size:13px; color:var(--muted); margin-left:4px; }
+.kx-doc-body small { display:block; margin:2px 0 0; font-size:13px; line-height:1.4; color:var(--muted); }
+.kx-doc-body .kx-fname { color:var(--green-d); font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.kx-doc-act { flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
+.kx-btn { padding:8px 16px; border-radius:9px; border:1.5px solid var(--ink); background:#fff; color:var(--ink); font:inherit; font-size:14px; font-weight:600; cursor:pointer; transition:background .15s, color .15s; }
+.kx-btn:hover { background:var(--ink); color:var(--amber); }
+.kx-doc.has .kx-btn { border-color:var(--line); }
+.kx-doc.has .kx-btn:hover { border-color:var(--ink); }
+.kx-link { background:none; border:0; padding:0; font:inherit; font-size:13px; color:#8a1c12; cursor:pointer; text-decoration:underline; }
+.kx-btn:focus-visible, .kx-link:focus-visible, .kx-sum button:focus-visible { outline:3px solid var(--green); outline-offset:2px; }
+
+/* confirm box, missing-items list, submit row */
+.kx-agree { display:flex; align-items:flex-start; gap:12px; margin:22px 0 0; padding:14px 16px; border:1.5px solid var(--line); border-radius:12px; background:var(--bg); font-size:15px; font-weight:500; cursor:pointer; }
+.kx-agree input { flex:none; display:inline-block; width:20px; height:20px; margin:2px 0 0; padding:0; accent-color:var(--green-d); cursor:pointer; }
+.kx-agree.bad { border-color:#d64545; background:#fff8f7; }
+.kx-agree .kx-err { margin:4px 0 0; }
+.kx-sum { margin:18px 0 0; padding:14px 16px; border-radius:12px; background:#fbd9d5; color:#8a1c12; font-size:14px; }
+.kx-sum b { display:block; margin-bottom:6px; }
+.kx-sum ul { margin:0; padding-left:18px; }
+.kx-sum li { margin:2px 0; }
+.kx-sum button { background:none; border:0; padding:0; font:inherit; color:inherit; text-decoration:underline; cursor:pointer; }
+.kx-submit { display:flex; align-items:center; flex-wrap:wrap; gap:12px 16px; margin-top:20px; }
+.kx-submit .btn { min-width:230px; text-align:center; }
+.kx-submit .back { margin-top:0; }
+.kx-busy { margin:12px 0 0; font-size:14px; color:var(--muted); }
+
+@media (max-width:640px) {
+  .kx-head, .kx-body { padding-left:18px; padding-right:18px; }
+  .kx-grid { grid-template-columns:1fr; }
+  .kx-doc { flex-wrap:wrap; }
+  .kx-doc-body { flex-basis:calc(100% - 80px); }
+  .kx-doc-act { flex-direction:row; align-items:center; justify-content:space-between; width:100%; }
+  .kx-submit .btn { width:100%; }
+}
+
+/* ---------- admin: KYC review drawer and shared bits ---------- */
+.kyc-docs { display:grid; gap:10px; }
+.kyc-doc { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; border:1px solid var(--line); border-radius:10px; }
+.kyc-doc b { display:block; color:var(--ink); }
+.kyc-doc small { display:block; margin:0; font-size:13px; word-break:break-all; }
+.kyc-note { margin:10px 0 0; padding:10px 14px; border-radius:10px; background:#fbd9d5; color:#8a1c12; font-size:14px; }
+.kyc-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; padding-top:18px; border-top:1px solid var(--line); }
+.btn.danger { background:#fff; color:#8a1c12; border:1px solid #e3b2ac; }
+.btn.danger:hover { background:#fbd9d5; border-color:#d98a82; color:#8a1c12; box-shadow:none; }
+
+/* admin: lead that a partner (DSA) submitted */
+.pill.Partner { background:var(--tint); color:var(--green-d); }

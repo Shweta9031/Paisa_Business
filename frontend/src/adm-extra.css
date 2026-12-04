@@ -1,0 +1,20 @@
+/* Extra styles for the admin lead drawer (history, follow-up, assignment). Imported by Admin.jsx. */
+.lw { margin:18px 0 4px; }
+.lw h4 { margin:18px 0 8px; }
+.lw-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0; }
+.lw-row input, .lw-row select { width:auto; margin:0; max-width:100%; }
+.lw-row input[placeholder] { flex:1 1 160px; }
+.lw textarea { display:block; width:100%; min-height:64px; margin:0 0 8px; padding:10px 12px; font:inherit; border:1.5px solid #b9cbbf; border-radius:10px; resize:vertical; }
+.lw-fu { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 12px; border:1px solid #d7e3da; border-radius:10px; margin:6px 0; background:#fff; }
+.lw-fu.over { border-color:#d9534f; background:#fdf0ef; }
+.lw-fu small { display:block; color:#5b6b61; }
+.lw-tl { list-style:none; margin:14px 0 0; padding:0 0 0 14px; border-left:2px solid #cfe0d5; }
+.lw-tl li { position:relative; margin:0 0 14px; padding-left:12px; }
+.lw-tl li::before { content:""; position:absolute; left:-21px; top:6px; width:10px; height:10px; border-radius:50%; background:#7dc400; }
+.lw-tl li.k-note::before { background:#2f6fb3; }
+.lw-tl li.k-disburse::before { background:#0a2e1f; }
+.lw-tl li.k-created::before { background:#9fb3a6; }
+.lw-tl b { display:block; font-weight:600; word-break:break-word; }
+.lw-tl small { color:#5b6b61; }
+.adm-fu { display:inline-block; margin-top:3px; padding:1px 8px; border-radius:99px; font-size:12px; font-weight:600; background:#fbecc4; color:#6b4b00; }
+.adm-fu.over { background:#fbd9d5; color:#8a1c12; }
